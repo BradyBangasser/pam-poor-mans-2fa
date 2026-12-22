@@ -1,3 +1,9 @@
 out
 
 *.so
+
+*.pem
+
+vgcore*
+
+tprc

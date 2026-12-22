@@ -3,12 +3,22 @@
 #ifndef TPR_H
 #define TPR_H
 
+#define DEBUG
+
 #include <inttypes.h>
 #include <time.h>
 
 #include <openssl/rand.h>
 
 #include <arpa/inet.h>
+
+#ifndef TPR_KEY_PATH
+#ifndef DEBUG
+#define TPR_KEY_PATH "/etc/tpr/keys"
+#else
+#define TPR_KEY_PATH "./"
+#endif
+#endif
 
 typedef struct __attribute__((packed)) tpr_clg {
   uint32_t _ts;

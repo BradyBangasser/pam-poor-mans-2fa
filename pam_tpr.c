@@ -4,6 +4,7 @@
 
 #include <inttypes.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include <arpa/inet.h>
 
@@ -23,8 +24,12 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc,
   const struct pam_message *msgp = &msg;
   struct pam_response *resp = NULL;
 
+  const char *username = NULL;
+
+  pam_get_user(pamh, &username, NULL);
+
   tpr_clg_t clg = tpr_mk_clg();
-  pam_info(pamh, "%s", tpr_str_clg(clg));
+  pam_info(pamh, "Hello %s, your FC prompt is %s", username, tpr_str_clg(clg));
 
   if (pam_get_item(pamh, PAM_CONV, (const void **)&conv) != PAM_SUCCESS) {
     pam_error(pamh, "PAM Auth failure, failed to get conversation");
@@ -42,7 +47,11 @@ PAM_EXTERN int pam_sm_authenticate(pam_handle_t *pamh, int flags, int argc,
     return PAM_CONV_ERR;
   }
 
-  pam_info(pamh, "'%s'", resp->resp);
+  // pam_info(pamh, "'%s'", resp->resp);
+
+  if (strcmp(resp->resp, "lemmein")) {
+    return PAM_AUTH_ERR;
+  }
 
   return PAM_SUCCESS;
 }
